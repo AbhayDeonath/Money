@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FAF6EF">
+  <meta name="description" content="View and manage your income and expenses in Money.">
+  <title>Money — Transactions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
+  <script src="js/transactions.js" defer></script>
+</head>
+<body data-page="transactions">
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="Money home"><span class="brand-mark" aria-hidden="true">M</span><span class="brand-name">Money</span></a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link" href="index.html"><span class="nav-icon">◫</span>Overview</a>
+        <a class="nav-link is-active" href="transactions.html" aria-current="page"><span class="nav-icon">▤</span>Transactions</a>
+        <a class="nav-link" href="analytics.html"><span class="nav-icon">▥</span>Analytics</a>
+      </nav>
+      <div class="topbar-date" id="today-label"></div>
+    </header>
+
+    <main class="page-content">
+      <section class="page-heading heading-with-action">
+        <div><p class="eyebrow">YOUR FINANCIAL RECORDS</p><h1>Transactions</h1><p class="page-description">Every addition and expense, thoughtfully organised.</p></div>
+        <button class="button button-primary" type="button" data-action="add-transaction"><span class="button-plus">+</span> Add transaction</button>
+      </section>
+
+      <section class="panel transactions-panel">
+        <div class="transactions-toolbar">
+          <div class="search-box"><span class="search-icon" aria-hidden="true">⌕</span><input id="transaction-search" type="search" placeholder="Search transactions…" aria-label="Search transactions"></div>
+          <div class="filter-group">
+            <label class="sr-only" for="type-filter">Transaction type</label>
+            <div class="select-wrap"><select id="type-filter"><option value="all">All types</option><option value="income">Income</option><option value="expense">Expenses</option></select></div>
+            <label class="sr-only" for="category-filter">Category</label>
+            <div class="select-wrap"><select id="category-filter"><option value="all">All categories</option></select></div>
+            <label class="sr-only" for="month-filter">Month</label>
+            <div class="select-wrap"><select id="month-filter"><option value="all">All dates</option></select></div>
+          </div>
+        </div>
+        <div class="table-summary"><span id="transaction-count">0 transactions</span><span id="transaction-total" class="table-total">Total: ₹0.00</span></div>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead><tr><th scope="col">Date</th><th scope="col">Description</th><th scope="col">Category</th><th scope="col">Type</th><th scope="col" class="align-right">Amount</th><th scope="col" class="align-right">Actions</th></tr></thead>
+            <tbody id="transactions-table-body"></tbody>
+          </table>
+        </div>
+        <div id="transactions-empty" class="empty-state" hidden><span class="empty-icon">▤</span><h3>No transactions found</h3><p>Try changing your filters, or add your first transaction.</p><button class="button button-secondary" type="button" data-action="add-transaction">Add a transaction</button></div>
+      </section>
+    </main>
+    <footer class="app-footer"><span>Money</span><span>Your financial records, in one place.</span></footer>
+  </div>
+</body>
+</html>
